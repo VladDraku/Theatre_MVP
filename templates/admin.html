@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Панель администратора — Theatre MVP</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 20px; }
+        .container { max-width: 1050px; margin: auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #2c3e50; color: white; }
+        select, button { padding: 5px; border-radius: 4px; }
+        button { background: #27ae60; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h2>Панель администратора театра</h2>
+        <a href="{{ url_for('logout') }}">Выйти</a>
+    </div>
+    <h3>Все заявки на бронирование билетов</h3>
+    <table>
+        <tr><th>№</th><th>Клиент</th><th>Телефон</th><th>Спектакль</th><th>Дата</th><th>Место</th><th>Сумма</th><th>Статус</th><th>Действие</th></tr>
+        {% for o in orders %}
+        <tr>
+            <td>{{ o.id }}</td>
+            <td>{{ o.full_name }}</td>
+            <td>{{ o.phone }}</td>
+            <td>{{ o.title }}</td>
+            <td>{{ o.starts_at }}</td>
+            <td>Ряд {{ o.row_number }}, Место {{ o.seat_number }}</td>
+            <td>{{ o.total_amount }} ₽</td>
+            <td><b>{{ o.payment_status }}</b></td>
+            <td>
+                <form method="POST" style="display:flex; gap:5px;">
+                    <input type="hidden" name="order_id" value="{{ o.id }}">
+                    <select name="status">
+                        <option value="pending" {% if o.payment_status=='pending' %}selected{% endif %}>pending</option>
+                        <option value="paid" {% if o.payment_status=='paid' %}selected{% endif %}>paid</option>
+                        <option value="refunded" {% if o.payment_status=='refunded' %}selected{% endif %}>refunded</option>
+                    </select>
+                    <button type="submit">OK</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+</body>
+</html>

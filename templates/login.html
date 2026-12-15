@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход — Theatre MVP</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 340px; }
+        h2 { margin-top: 0; text-align: center; color: #333; }
+        input { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #2c3e50; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #1a252f; }
+        .msg { color: #c0392b; text-align: center; margin-bottom: 10px; font-size: 14px; }
+        .link { text-align: center; margin-top: 15px; font-size: 14px; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>Вход в систему</h2>
+    {% for message in get_flashed_messages() %}<div class="msg">{{ message }}</div>{% endfor %}
+    <form method="POST">
+        <input type="text" name="login" placeholder="Логин (admin или user1)" required>
+        <input type="password" name="password" placeholder="Пароль" required>
+        <button type="submit">Войти</button>
+    </form>
+    <div class="link">Нет аккаунта? <a href="{{ url_for('register') }}">Зарегистрироваться</a></div>
+</div>
+</body>
+</html>
